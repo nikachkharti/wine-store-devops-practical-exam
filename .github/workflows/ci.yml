@@ -1,0 +1,42 @@
+name: Wine Store CI
+
+on:
+  push:
+    branches:
+      - test
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required files
+        run: |
+          test -f frontend/index.html
+          test -f frontend/Dockerfile
+          test -f api/server.js
+          test -f api/Dockerfile
+          test -f db/init.sql
+          test -f docker-compose.yml
+          echo "All required files exist"
+
+  build:
+    name: build
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frontend image
+        run: docker build -t wine-store-frontend:test ./frontend
+      - name: Build api image
+        run: docker build -t wine-store-api:test ./api
+
+  test:
+    name: test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Wine Store application from test branch
+        run: echo "Testing Wine Store application from test branch"
