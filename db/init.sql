@@ -18,4 +18,5 @@ INSERT INTO wines (name, type, region, price) VALUES
 ('Rkatsiteli Reserve', 'White', 'Kakheti', 24.00),
 ('Kindzmarauli Semi-Sweet', 'Red Semi-Sweet', 'Kvareli', 35.00),
 ('Tvishi Semi-Sweet', 'White Semi-Sweet', 'Lechkhumi', 31.00),
-('Mukuzani Premium', 'Red Dry', 'Mukuzani', 42.00);
+('Mukuzani Premium', 'Red Dry', 'Mukuzani', 42.00),
+('Khvanchkara Special', 'Red Semi-Sweet', 'Racha', 55.00);
