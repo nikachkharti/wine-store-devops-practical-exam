@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tbilisi Wine Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tbilisi Wine Store</h1>
+    <p>Simple DevOps practical exam application</p>
+  </header>
+
+  <main>
+    <section class="status-card">
+      <h2>Application Info</h2>
+      <p><strong>Branch:</strong> <span id="branch">main</span></p>
+      <p><strong>Environment:</strong> <span id="environment">local</span></p>
+      <p><strong>API Status:</strong> <span id="api-status">checking...</span></p>
+    </section>
+
+    <section>
+      <h2>Wine Catalog</h2>
+      <div id="wine-list" class="wine-grid"></div>
+    </section>
+
+    <section class="order-card">
+      <h2>Create Test Order</h2>
+      <input id="customer-name" placeholder="Customer name">
+      <input id="wine-id" type="number" placeholder="Wine ID">
+      <button onclick="createOrder()">Create Order</button>
+      <p id="order-result"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

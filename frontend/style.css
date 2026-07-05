@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f1ed;
+  color: #2d1b1b;
+}
+
+header {
+  background: #6b1d2c;
+  color: white;
+  padding: 28px;
+  text-align: center;
+}
+
+main {
+  width: 900px;
+  margin: 30px auto;
+}
+
+.status-card,
+.order-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.wine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.wine-card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.wine-card h3 {
+  margin-top: 0;
+  color: #6b1d2c;
+}
+
+input {
+  padding: 10px;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  background: #6b1d2c;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8a2d3f;
+}
