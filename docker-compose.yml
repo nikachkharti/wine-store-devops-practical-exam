@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: wine-store-db
+    environment:
+      POSTGRES_DB: winestore
+      POSTGRES_USER: wineuser
+      POSTGRES_PASSWORD: winepass
+    volumes:
+      - wine_db_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wineuser -d winestore"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    container_name: wine-store-api
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: winestore
+      DB_USER: wineuser
+      DB_PASSWORD: winepass
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: wine-store-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  wine_db_data:
